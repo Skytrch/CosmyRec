@@ -77,7 +77,8 @@ class Recorder(
     @Volatile var paused = false
     @Volatile private var running = false
     val frames = AtomicLong()
-    val bytes: Long get() = mux?.bytes?.get() ?: 0L
+    @Volatile private var finalBytes = 0L
+    val bytes: Long get() = mux?.bytes?.get() ?: finalBytes
 
     private var vEnc: MediaCodec? = null
     private var aEnc: MediaCodec? = null
@@ -346,6 +347,7 @@ class Recorder(
         try { recInt?.release() } catch (e: Exception) { }
         try { recMic?.release() } catch (e: Exception) { }
         vEnc = null; aEnc = null; recInt = null; recMic = null; surface = null
+        finalBytes = mux?.bytes?.get() ?: finalBytes
         mux?.stop()
         mux = null
     }
