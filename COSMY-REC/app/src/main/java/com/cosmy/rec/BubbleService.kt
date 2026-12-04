@@ -99,7 +99,7 @@ class BubbleService : Service() {
 
     private fun btn(t: String): TextView = TextView(this).apply {
         text = t; textSize = 18f; gravity = Gravity.CENTER; setTextColor(Color.WHITE)
-        background = GradientDrawable().apply { setColor(0xFF2A1750.toInt()); cornerRadius = dp(12).toFloat() }
+        background = GradientDrawable().apply { setColor(0xFF8B5CF6.toInt()); cornerRadius = dp(12).toFloat() }
     }
 
     private fun build() {
@@ -128,11 +128,11 @@ class BubbleService : Service() {
             }
             visibility = View.GONE
         }
-        timerTv = TextView(this).apply { textSize = 15f; gravity = Gravity.CENTER; setTextColor(Color.WHITE); typeface = android.graphics.Typeface.DEFAULT_BOLD }
+        timerTv = TextView(this).apply { textSize = 15f; setSingleLine(true); minWidth = dp(200); gravity = Gravity.CENTER; setTextColor(Color.WHITE); typeface = android.graphics.Typeface.DEFAULT_BOLD }
         panel.addView(timerTv, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         btnMain = btn("⏺"); btnStop = btn("⏹"); btnShot = btn("📷"); btnMini = btn("–"); btnClose = btn("✕")
-        for (b in listOf(btnMain, btnStop, btnShot, btnMini, btnClose)) row.addView(b, LinearLayout.LayoutParams(dp(42), dp(42)).apply { setMargins(dp(2), dp(6), dp(2), 0) })
+        for (b in listOf(btnMain, btnStop, btnShot, btnMini, btnClose)) row.addView(b, LinearLayout.LayoutParams(dp(38), dp(38)).apply { setMargins(dp(3), dp(6), dp(3), dp(2)) })
         panel.addView(row)
         root.addView(panel)
 
